@@ -319,7 +319,7 @@ _sgp_ORIGINAL_B64 = 'wYMqnv3///9gAwAAlAEAAAoAAAAAAAAAfS4AAAUAAABOb25lAAAAAIBvAAA
 
 
 def _sgp_configure(root):
-    global _sgp_BASE, _sgp_MOD, _sgp_LIVE, _sgp_BACKUP
+    global _sgp_BASE, _sgp_MOD, _sgp_LIVE
     root = _sgp_Path(root).resolve()
     _sgp_MOD = root / 'ShooterGame/Content/Mods/1404697612'
     _sgp_LIVE = _sgp_MOD / 'Materials/PP_OutlineEffect.uasset'

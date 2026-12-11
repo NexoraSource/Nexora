@@ -1,0 +1,8 @@
+# Runtime dependencies for running Nexora from source.
+# See requirements-build.txt for the extra packages used to build the installer.
+PyQt6==6.11.0
+keyboard==0.13.5
+vgamepad==0.1.0
+numpy==2.5.4
+Pillow==13.0.0
+pytesseract==0.3.13

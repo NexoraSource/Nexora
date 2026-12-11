@@ -73,7 +73,7 @@ def _copy_file(source: Path, destination: Path, progress=None, label: str = "Cop
     size, copied, next_report = source.stat().st_size, 0, PROGRESS_INTERVAL
     digest = hashlib.sha256()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    _notify(progress, f"{label}: {source.name}" + (f" (0%)" if size >= CHUNK_BYTES else ""))
+    _notify(progress, f"{label}: {source.name}" + (" (0%)" if size >= CHUNK_BYTES else ""))
     with source.open("rb") as src, destination.open("wb") as dst:
         while block := src.read(CHUNK_BYTES):
             dst.write(block)
@@ -1760,7 +1760,7 @@ def _flak_apply_custom_colours(game_root, parts, colours):
     except Exception:
         _flak_write_vectors([(path, offset, value) for (path, offset), value in prior.items()])
         raise
-    return f"Applied. Restart ARK to see the changes."
+    return "Applied. Restart ARK to see the changes."
 
 
 def _flak_restore_custom_colours(game_root, parts=None, region_filter=None):
@@ -3263,7 +3263,7 @@ def _suit_restore_part_colours(game_root, suit, part, region=None):
                 raise
     if not restored:
         raise RuntimeError(f"No saved {suit} colour changes were found for {part}.")
-    return f"Restored. Restart ARK to see the changes."
+    return "Restored. Restart ARK to see the changes."
 
 
 _COMPOUND_BOW_STATE = APP_DATA_DIR / "Custom Colour" / "Compound Bow state.json"
@@ -3452,7 +3452,7 @@ def _captured_colour_apply(game_root, state_file, patches, captured_values, colo
         else:
             state_file.unlink(missing_ok=True)
         raise
-    return f"Applied. Restart ARK to see the changes."
+    return "Applied. Restart ARK to see the changes."
 
 
 def _captured_colour_restore(game_root, state_file, item_name, patches=None, region=None):
@@ -3503,7 +3503,7 @@ def _captured_colour_restore(game_root, state_file, item_name, patches=None, reg
     else:
         state_file.unlink(missing_ok=True)
     return (f"Original {item_name} {region} restored. Restart ARK to load it." if region
-            else f"Restored. Restart ARK to see the changes.")
+            else "Restored. Restart ARK to see the changes.")
 
 
 _CAPTURED_STRUCTURE_NAMES = {

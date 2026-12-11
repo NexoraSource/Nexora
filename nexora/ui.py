@@ -821,7 +821,6 @@ class LiquidGlass:
         bg, panel, accent = _THEME_BG, _THEME_PANEL, _THEME_ACCENT
         text, muted = _theme_text_color().name(), _theme_muted_color().name()
         highlight = "#3b3b3b"
-        surface = "#202020"
         ink = "#111111"
         return f"""
         QDialog, QMessageBox {{ background-color: {bg.name()}; color: {text}; font-family: '{cls.font}'; }}
@@ -21183,7 +21182,6 @@ QScrollBar::handle:vertical:hover { background: #666666; }
     def _hotkeys_check_conflicts(self):
         clashes=self._shortcut_conflicts()
         signature=tuple(sorted((key,tuple(names)) for key,names in clashes.items()))
-        previous=getattr(self,'_hotkey_alert_signature',())
         self._hotkey_alert_signature=signature
         if hasattr(self,'hud_alerts'):
             message=('Hotkey conflict: '+ ' · '.join(key+': '+', '.join(names)
@@ -23603,7 +23601,7 @@ QScrollBar::handle:vertical:hover { background: #666666; }
                 for key, colour in selected.items():
                     if key in _CAPTURED_CUSTOM_COLOUR_PROFILES.get(item_name, {}):
                         _captured_custom_colour_apply(root, item_name, key, colour); applied += 1
-            self._action_feedback(data["status"], f"Applied. Restart ARK to see the changes.")
+            self._action_feedback(data["status"], "Applied. Restart ARK to see the changes.")
         except Exception as error:
             self._action_feedback(data["status"], str(error)); QMessageBox.critical(self, f"Could not apply {group_name.lower()} colours", str(error))
         finally:
@@ -23626,7 +23624,7 @@ QScrollBar::handle:vertical:hover { background: #666666; }
                     _captured_custom_colour_restore(root, item_name, key); restored += 1
                 except Exception as error:
                     if "No saved" not in str(error): errors.append(str(error))
-        self._action_feedback(data["status"], errors[0] if errors else f"Restored. Restart ARK to see the changes.")
+        self._action_feedback(data["status"], errors[0] if errors else "Restored. Restart ARK to see the changes.")
         data["apply"].setEnabled(any(data["colours"].values())); data["restore"].setEnabled(True); data["restore_all"].setEnabled(True)
 
     def _build_captured_custom_colour_page(self, item_name):
@@ -24754,7 +24752,6 @@ QScrollBar::handle:vertical:hover { background: #666666; }
             name = _STRUCTURE_COLLISION_PROFILES.get(item_id, {}).get('label', 'Structure Collision')
             message = (f'{name}: applied.' if payload == 'on' else f'{name}: original restored.') if ok else str(payload)
             self._action_results.publish(ok, message)
-        job = getattr(self, "structure_collision_job", None)
         self.structure_collision_job = None
         if item_id == "check":
             if not ok:
@@ -24909,13 +24906,6 @@ QScrollBar::handle:vertical:hover { background: #666666; }
     # Add section cards.
     def _add_section_cards(self, layout, groups):
         """Full-width catalog rows shared by the primary feature hubs."""
-        icon_names = {
-            'ini':'sliders','visual modifiers':'eye','deleted texture map':'eye','deleted map landscape':'eye','invisibility disabler':'eye','omni tool exploits':'eye','classic third person camera':'eye',
-            'glitched textures':'bolt','custom sky':'eye','custom loading screen':'monitor',
-            'custom inventory':'box','inventory opening delay':'sliders','no scope':'eye','fov & sensitivity':'sliders','custom fov':'sliders',
-            'custom font':'doc','custom names':'doc','colour material':'bolt','custom colour':'bolt','paints':'eye',
-            'hud overlay':'monitor','crosshair':'eye','structure collision':'bolt',
-        }
         for group_title, items in sorted(groups, key=lambda group: _labels.group(group[0]).casefold()):
             if group_title:
                 heading_label = QLabel(_labels.group(group_title))
@@ -27966,7 +27956,7 @@ QScrollBar::handle:vertical:hover { background: #666666; }
             self._loading_player.errorOccurred.connect(self._loading_preview_failed)
             self._loading_player.durationChanged.connect(self._loading_duration_changed)
             self._loading_player.positionChanged.connect(self._loading_position_changed)
-        except (ImportError, RuntimeError) as exc:
+        except (ImportError, RuntimeError):
             self._loading_preview_error = 'In-app video preview is unavailable. Use Open video to preview in your media player.'
             self._loading_player = None
         layout.addWidget(self.loading_preview)
@@ -29389,7 +29379,7 @@ QScrollBar::handle:vertical:hover { background: #666666; }
                 except (OSError, ValueError, struct.error, UnicodeError):
                     pass
             self._action_feedback(self.custom_names_status, f"Loaded {len(self.custom_names_items)} item names.")
-        except (OSError, ValueError, struct.error, UnicodeError) as exc:
+        except (OSError, ValueError, struct.error, UnicodeError):
             self.custom_names_locres = None
             self.custom_names_taken = {}
             self._action_feedback(self.custom_names_status, "Couldn't load item names. Try again after opening ARK once.")
@@ -29477,7 +29467,7 @@ QScrollBar::handle:vertical:hover { background: #666666; }
                 self._action_feedback(self.custom_names_status, short_message)
                 QMessageBox.critical(self, "Custom Names", short_message)
             self._custom_names_refresh_rows()
-        except Exception as exc:
+        except Exception:
             QMessageBox.critical(self, "Custom Names", "Couldn't apply the names. Close ARK and try again.")
         finally:
             self.custom_names_apply_btn.setEnabled(True)

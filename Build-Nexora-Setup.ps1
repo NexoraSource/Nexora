@@ -91,12 +91,12 @@ if (-not $python) {
         }
     }
 }
-if (-not $python) { throw '64-bit Python 3.12/3.13 not found. See HOW TO BUILD.txt or pass -PythonPath with the full python.exe path.' }
+if (-not $python) { throw '64-bit Python 3.12/3.13 not found. See README.md or pass -PythonPath with the full python.exe path.' }
 & $python -c "import struct, sys; sys.exit(0 if sys.version_info[:2] in ((3,12),(3,13)) and struct.calcsize('P') == 8 else 1)"
 if ($LASTEXITCODE -ne 0) { throw 'Use 64-bit Python 3.12 (recommended) or 3.13 for this build.' }
 Write-Host "Using Python: $python" -ForegroundColor Cyan
 & $python -c "import importlib.util, sys; names=('PyQt6','keyboard','vgamepad','numpy','PIL','pytesseract'); missing=[n for n in names if importlib.util.find_spec(n) is None]; print('Missing Python dependencies: '+', '.join(missing) if missing else 'Application dependencies found.'); sys.exit(bool(missing))"
-if ($LASTEXITCODE -ne 0) { throw 'Install requirements-build.txt into the selected Python environment before building. See HOW TO BUILD.txt.' }
+if ($LASTEXITCODE -ne 0) { throw 'Install requirements-build.txt into the selected Python environment before building. See README.md.' }
 
 # Check required resources before spending time compiling.
 $mediaEngineFolder = Join-Path $folder 'tools\media-runtime\imageio_ffmpeg\binaries'

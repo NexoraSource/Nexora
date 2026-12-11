@@ -175,7 +175,7 @@ if ($WithOptionalRuntime) {
 }
 
 if ($missingCount -gt 0) {
-    Write-Host "$missingCount requirement group(s) still missing. Run SETUP-NEXORA.cmd to install them, or use HOW TO BUILD.txt." -ForegroundColor Yellow
+    Write-Host "$missingCount requirement group(s) still missing. Run SETUP-NEXORA.cmd to install them, or read README.md." -ForegroundColor Yellow
     exit 1
 }
 Write-Host 'Requirements ready. Nuitka downloads its supported compiler tools during the first Python 3.12 build if needed.' -ForegroundColor Green
