@@ -323,6 +323,16 @@ expect it.
 and captured texture data. **It is part of this repository** and is stored with
 **Git LFS** because GitHub rejects normal files over 100 MB.
 
+To confirm you have the real file and not a pointer:
+
+```bat
+Get-FileHash .\Nexora.assets -Algorithm SHA256
+```
+
+The result must be
+`831e7ee822d24430f1e9f64613aa93dd7edf270df77d55d90b1624b573c3e60d`, and the
+file size must be **502,876,712 bytes**.
+
 What that means in practice:
 
 - **Cloned with git:** run `git lfs install` before `git clone`. Otherwise you
