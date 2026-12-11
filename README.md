@@ -41,24 +41,23 @@ page. Keep your own backups anyway.
 
 ---
 
-## Quick start (prebuilt installer)
+## No prebuilt download
 
-If a release includes `Nexora v1.0 Installer.exe`:
+This repository is **source only**. There is no installer attached and no
+compiled `.exe` to download. You either:
 
-1. Run the installer.
-2. Start Nexora from the Start menu or desktop shortcut.
-3. Accept the terms on first launch.
-4. Close ARK before applying any file-changing feature.
+- run it from source (see [Run from source](#run-from-source)), or
+- build the installer yourself (see [Build the installer](#build-the-installer)).
 
-The installer can also install the ViGEmBus driver used by the virtual
-controller.
+The build script can also bundle the ViGEmBus driver into the installer used by
+the virtual controller.
 
 ---
 
 ## Contents
 
 - [Features](#features)
-- [Quick start (prebuilt installer)](#quick-start-prebuilt-installer)
+- [No prebuilt download](#no-prebuilt-download)
 - [Requirements](#requirements)
 - [Run from source](#run-from-source)
 - [Build the installer](#build-the-installer)
@@ -291,11 +290,22 @@ Cloning the repo:
 
 ```bat
 git lfs install
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git clone https://github.com/NexoraSource/Nexora.git
 ```
 
 If Git LFS is not installed, the clone only gets a small pointer file and the app
 cannot read the asset bundle. Install LFS first, or run `git lfs pull` afterwards.
+
+**Using "Code → Download ZIP":** this repository has *Include Git LFS objects in
+archives* enabled, so the ZIP contains the real ~480 MB asset (the download is
+roughly 570 MB). If the ZIP is only ~90 MB, that setting is off or the LFS
+bandwidth for the month is used up — in that case use the direct link:
+
+```
+https://media.githubusercontent.com/media/NexoraSource/Nexora/main/Nexora.assets
+```
+
+and put the file next to `Nexora.pyw`.
 
 If you create a fresh copy of the repo:
 
