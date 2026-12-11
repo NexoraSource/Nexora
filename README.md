@@ -1,4 +1,4 @@
-# Nexora (source edition)
+# Nexora
 
 Nexora is a Windows desktop companion app for **ARK: Survival Evolved**. It
 bundles visual tweaks, INI presets, HUD overlays, macros, server tools and other
@@ -15,8 +15,30 @@ single-player helpers into one local PyQt6 application.
 Nexora is intended for **single-player use only**. Do not use it on multiplayer
 servers. See [Legal and responsibility](#legal-and-responsibility).
 
-The source edition runs without an account, access key, license server, update
-check or Discord presence. Everything is local to your PC.
+There is **no compiled `.exe` and no installer attached** to this repository. It
+is the full source code plus the runtime assets. You run it with Python, or you
+build the installer yourself.
+
+The app needs no account, access key, license server, update check or Discord
+presence. Everything runs locally on your PC.
+
+---
+
+## Contents
+
+- [Features](#features)
+- [Getting started](#getting-started)
+- [Requirements](#requirements)
+- [Running Nexora](#running-nexora)
+- [Build the installer](#build-the-installer)
+- [Project layout](#project-layout)
+- [What each part does](#what-each-part-does)
+- [The `Nexora.assets` file](#the-nexoraassets-file)
+- [Where your data is stored](#where-your-data-is-stored)
+- [Privacy](#privacy)
+- [Troubleshooting](#troubleshooting)
+- [Legal and responsibility](#legal-and-responsibility)
+- [License](#license)
 
 ---
 
@@ -41,34 +63,55 @@ page. Keep your own backups anyway.
 
 ---
 
-## No prebuilt download
+## Getting started
 
-This repository is **source only**. There is no installer attached and no
-compiled `.exe` to download. You either:
+Pick one of the two options below. You need **Windows 10/11 64-bit** and
+**Python 3.12 64-bit** either way.
 
-- run it from source (see [Run from source](#run-from-source)), or
-- build the installer yourself (see [Build the installer](#build-the-installer)).
+### Option 1 — Download the ZIP (no git)
 
-The build script can also bundle the ViGEmBus driver into the installer used by
-the virtual controller.
+1. On GitHub, click **Code → Download ZIP**.
+2. Extract it somewhere outside `Program Files` (for example `D:\Nexora`).
+3. Check `Nexora.assets`:
 
----
+   - About **480 MB** → you have everything, skip to step 4.
+   - About **130 bytes** → GitHub gave you a Git LFS pointer. Download the real
+     file from:
 
-## Contents
+     ```
+     https://media.githubusercontent.com/media/NexoraSource/Nexora/main/Nexora.assets
+     ```
 
-- [Features](#features)
-- [No prebuilt download](#no-prebuilt-download)
-- [Requirements](#requirements)
-- [Run from source](#run-from-source)
-- [Build the installer](#build-the-installer)
-- [Project layout](#project-layout)
-- [What each part does](#what-each-part-does)
-- [Assets and the large `Nexora.assets` file](#assets-and-the-large-nexoraassets-file)
-- [Where your data is stored](#where-your-data-is-stored)
-- [Privacy](#privacy)
-- [Troubleshooting](#troubleshooting)
-- [Legal and responsibility](#legal-and-responsibility)
-- [License](#license)
+     and replace the small `Nexora.assets` in the extracted folder.
+
+4. Open a terminal in that folder and install the runtime packages:
+
+   ```bat
+   py -3.12 -m pip install -r requirements.txt
+   ```
+
+5. Start the app:
+
+   ```bat
+   py -3.12 Nexora.pyw
+   ```
+
+   You can also double-click `Nexora.pyw`.
+
+### Option 2 — Clone with git (recommended)
+
+Git LFS must be installed **before** cloning, otherwise `Nexora.assets` arrives
+as a 130-byte pointer.
+
+```bat
+git lfs install
+git clone https://github.com/NexoraSource/Nexora.git
+cd Nexora
+py -3.12 -m pip install -r requirements.txt
+py -3.12 Nexora.pyw
+```
+
+If you forgot `git lfs install` first, run `git lfs pull` in the cloned folder.
 
 ---
 
@@ -82,7 +125,7 @@ the virtual controller.
 | Permissions | Administrator on first run (global keyboard hook, firewall rules, driver setup) |
 | Optional | Inno Setup 6 (only needed to build the installer) |
 
-Python packages used by the app (see `requirements.txt`):
+Runtime packages, from `requirements.txt`:
 
 ```
 PyQt6==6.11.0
@@ -96,50 +139,53 @@ pytesseract==0.3.13
 `requirements-build.txt` adds the build-only tools (Nuitka, ordered-set,
 zstandard).
 
-`vgamepad` needs the ViGEmBus driver. The installer can install it; when running
-from source, install ViGEmBus manually if you use the virtual-controller
-features.
+Two optional pieces are only needed for specific features:
 
-The screen-reading features (auto-heal, timer detection, Auto Steak) also need
-**Tesseract OCR**. Nexora offers to install it with `winget` the first time you
-use one of those tools; everything else works without it.
+- **ViGEmBus driver** — required by the virtual Xbox controller. Install it
+  manually from the ViGEmBus project, or build the installer, which can bundle
+  it. Reboot if Windows asks.
+- **Tesseract OCR** — required by the screen-reading tools (auto-heal, timer
+  detection, Auto Steak). Nexora offers to install it with `winget` the first
+  time you use one of those tools; everything else works without it.
+
+The bundled FFmpeg in `tools\media-runtime\` is used for audio/video
+conversion and needs no separate install.
 
 ---
 
-## Run from source
+## Running Nexora
 
-1. Install 64-bit Python 3.12 and make sure `py -3.12` works.
-2. Open a terminal in this folder.
-3. Install the runtime dependencies:
+Windows will ask for administrator rights. This is required for the global
+hotkeys, cursor control and firewall toggle features.
 
-   ```bat
-   py -3.12 -m pip install -r requirements.txt
-   ```
+- **Console window?** `Nexora.pyw` hides it. If the app closes instantly, run
+  it from a terminal instead so the error stays visible:
 
-4. Start Nexora:
+  ```bat
+  py -3.12 Nexora.pyw
+  ```
 
-   ```bat
-   py -3.12 Nexora.pyw
-   ```
+- **Import check** — verifies the source can load without opening the window:
 
-   You can also use `py -3.12 -m nexora` or `python Nexora.pyw`.
+  ```bat
+  py -3.12 -c "import nexora.ui"
+  ```
 
-Windows will ask for administrator rights — this is required for the global
-hotkeys, cursor control and firewall toggle features. The app writes a startup
-log to your local Nexora data folder if something fails early.
+- **Alternative launch** — `py -3.12 -m nexora` also works.
 
-To check that everything imports without opening the window:
+- **Startup log** — written to `%LOCALAPPDATA%\Nexora` if something fails
+  before the window appears.
 
-```bat
-py -3.12 -c "import nexora.ui"
-```
+Close ARK before applying any feature that edits game files. Restart ARK
+afterwards to see the change.
 
 ---
 
 ## Build the installer
 
 The build uses **Nuitka** (Python → standalone EXE folder) and **Inno Setup**
-(standalone EXE → installer).
+(standalone EXE → installer). Both are optional; you only need this if you want
+a distributable `.exe`.
 
 ### One-click
 
@@ -147,7 +193,7 @@ The build uses **Nuitka** (Python → standalone EXE folder) and **Inno Setup**
 SETUP-NEXORA.cmd
 ```
 
-This checks/install prerequisites and can launch the build when it finishes.
+Checks and installs prerequisites, then can launch the build.
 
 ### Build only
 
@@ -155,7 +201,7 @@ This checks/install prerequisites and can launch the build when it finishes.
 BUILD-NEXORA-AND-SHA256.cmd
 ```
 
-Or run the PowerShell script directly:
+Or call the PowerShell script directly:
 
 ```bat
 powershell -NoProfile -ExecutionPolicy Bypass -File ".\Build-Nexora-Setup.ps1"
@@ -187,10 +233,10 @@ Nexora.pyw                  Double-click launcher (no console window).
 nexora\                     Application package (all Python source).
 assets\                     Runtime media: previews, textures, INI presets.
 Paints\                     Bundled paint artwork used by the Paints page.
-Nexora.assets               Packed asset bundle read by the app at runtime.
+Nexora.assets               Packed asset bundle read by the app at runtime (LFS).
 Nexora.ico                  Application / installer icon.
-Nexora Logo.png             Logo used by the UI and installer.
-Nexora-Terms.txt            Terms shown on first launch and by the installer.
+Nexora Logo.png             Logo used by the UI.
+Nexora-Terms.txt            Terms shown on first launch and baked into the installer.
 README.md                   This file.
 LICENSE                     MIT license for the source code.
 requirements.txt            Runtime packages (run from source).
@@ -201,6 +247,8 @@ BUILD-NEXORA-AND-SHA256.cmd One-click build + SHA-256 launcher.
 Build-Nexora-Setup.ps1      Nuitka + Inno Setup build script.
 Nexora-Setup.iss            Inno Setup installer definition.
 tools\                      Packaging helpers and the bundled FFmpeg runtime.
+.gitattributes              Git LFS tracking for Nexora.assets.
+.gitignore                  Excludes build output, caches and logs.
 ```
 
 `tools\` is not part of the running app. It contains the scripts used to prepare
@@ -278,48 +326,31 @@ expect it.
 
 ---
 
-## Assets and the large `Nexora.assets` file
+## The `Nexora.assets` file
 
-`Nexora.assets` is the packed archive the running app reads for previews,
-presets and captured texture data. It is roughly **480 MB**.
+`Nexora.assets` is a ~480 MB packed archive the app reads for previews, presets
+and captured texture data. **It is part of this repository** and is stored with
+**Git LFS** because GitHub rejects normal files over 100 MB.
 
-GitHub rejects normal git files larger than **100 MB**, so this repository
-already tracks `Nexora.assets` with **Git LFS** (see `.gitattributes`).
+What that means in practice:
 
-Cloning the repo:
+- **Cloned with git:** run `git lfs install` before `git clone`. Otherwise you
+  get a 130-byte pointer and the app cannot read the bundle.
+- **Downloaded as ZIP:** GitHub can include LFS objects in archives. This
+  repository has that option enabled, so the ZIP contains the real asset and is
+  around 570 MB. If your ZIP is only ~90 MB and `Nexora.assets` is ~130 bytes,
+  the LFS bandwidth for the month is used up — use the direct link in
+  [Getting started](#getting-started).
 
-```bat
-git lfs install
-git clone https://github.com/NexoraSource/Nexora.git
-```
+The `assets\` and `Paints\` folders are normal-sized and live in git directly.
 
-If Git LFS is not installed, the clone only gets a small pointer file and the app
-cannot read the asset bundle. Install LFS first, or run `git lfs pull` afterwards.
-
-**Using "Code → Download ZIP":** this repository has *Include Git LFS objects in
-archives* enabled, so the ZIP contains the real ~480 MB asset (the download is
-roughly 570 MB). If the ZIP is only ~90 MB, that setting is off or the LFS
-bandwidth for the month is used up — in that case use the direct link:
-
-```
-https://media.githubusercontent.com/media/NexoraSource/Nexora/main/Nexora.assets
-```
-
-and put the file next to `Nexora.pyw`.
-
-If you create a fresh copy of the repo:
+If you fork this repository and change the asset bundle:
 
 ```bat
 git lfs install
 git lfs track "Nexora.assets"
 git add .gitattributes
 ```
-
-**Alternative — Releases:** add `Nexora.assets` to `.gitignore` and attach it to
-a GitHub Release instead, then tell users to place it next to `Nexora.pyw`.
-Release assets allow up to 2 GB per file and do not consume LFS bandwidth.
-
-The `assets\` and `Paints\` folders are normal-sized and stay in the repo.
 
 ---
 
@@ -332,16 +363,19 @@ modified game files, the asset cache, logs and recovery data.
 Removing that folder resets Nexora's own state, but it does **not** restore game
 files. Use the app's Restore buttons first, then delete the folder if needed.
 
+The source folder itself stays clean: generated build output and caches are
+git-ignored.
+
 ---
 
 ## Privacy
 
 - No account, key, activation or license server.
-- No telemetry and no update checks in this edition.
+- No telemetry and no update checks.
 - No Discord presence/RPC.
 - Settings stay on your PC.
 - The server browser queries game servers directly (A2S). External server
-  directories are disabled in this source edition.
+  directories are disabled.
 
 If you publish a fork, remember that logs and build output can contain local
 paths. `build\`, `installer\` and `work\` are generated and git-ignored for that
@@ -358,7 +392,7 @@ Python you use to launch Nexora:
 py -3.12 -m pip install -r requirements.txt
 ```
 
-**App closes immediately** — run it from a terminal to see the error:
+**The app closes immediately** — run it from a terminal to see the error:
 
 ```bat
 py -3.12 Nexora.pyw
@@ -366,16 +400,23 @@ py -3.12 Nexora.pyw
 
 Also check the startup log in `%LOCALAPPDATA%\Nexora`.
 
-**Virtual controller unavailable** — install ViGEmBus (the installer can do it)
-and reboot if Windows asks.
+**`Nexora.assets` is only 130 bytes** — that is a Git LFS pointer. Re-download
+the real file using the direct link in
+[Getting started](#getting-started), or clone again after `git lfs install`.
+
+**Virtual controller unavailable** — install the ViGEmBus driver and reboot if
+Windows asks. It is not bundled; the build script can include it in the
+installer if you build one.
+
+**Screen-reading tools do not work** — install Tesseract OCR, or let Nexora
+install it through `winget` when it offers.
 
 **Feature says ARK is open** — close ARK completely; some file edits require the
 game to be closed. Restart ARK after applying or restoring.
 
-**Custom loading screen does not play** — go to the Custom Loading Screen page
+**Custom loading screen does not play** — open the Custom Loading Screen page
 and press **Repair file permissions**. This resets the normal Windows access
-rules on the ARK loading video (the same repair that used to be a separate
-script). Close ARK first.
+rules on the ARK loading video. Close ARK first.
 
 **Build fails on Inno Setup** — install Inno Setup 6 and make sure `ISCC.exe`
 is on `PATH`, or edit the path at the top of `Build-Nexora-Setup.ps1`.
@@ -401,6 +442,8 @@ trigger heuristics. Build locally and inspect the output before distributing.
 - Bundled preview images and restore data may be derived from ARK: Survival
   Evolved. They are included so the restore features work. If you redistribute
   this repository or its asset bundle, check that you have permission to do so.
+
+---
 
 ## License
 
