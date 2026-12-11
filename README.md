@@ -158,7 +158,6 @@ Setup-Nexora.ps1            PowerShell implementation of the prerequisite setup.
 BUILD-NEXORA-AND-SHA256.cmd One-click build + SHA-256 launcher.
 Build-Nexora-Setup.ps1      Nuitka + Inno Setup build script.
 Nexora-Setup.iss            Inno Setup installer definition.
-Fix-Custom-Loading-Screen.* Repair helper for the custom loading-screen files.
 tools\                      Packaging helpers and the bundled FFmpeg runtime.
 ```
 
@@ -307,6 +306,11 @@ and reboot if Windows asks.
 
 **Feature says ARK is open** — close ARK completely; some file edits require the
 game to be closed. Restart ARK after applying or restoring.
+
+**Custom loading screen does not play** — go to the Custom Loading Screen page
+and press **Repair file permissions**. This resets the normal Windows access
+rules on the ARK loading video (the same repair that used to be a separate
+script). Close ARK first.
 
 **Build fails on Inno Setup** — install Inno Setup 6 and make sure `ISCC.exe`
 is on `PATH`, or edit the path at the top of `Build-Nexora-Setup.ps1`.

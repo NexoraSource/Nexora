@@ -683,6 +683,17 @@ def restore_custom_loading(content):
     return 'Original loading screens restored. Restart ARK to see the change.'
 
 
+# Repair normal access rules on the current loading screen.
+def repair_loading_permissions(content):
+    movies = _loading_movies(content)
+    files = _loading_files(movies)
+    if not files:
+        raise RuntimeError('No loading-screen video was found in the ARK Movies folder.')
+    for path in files:
+        _loading_inherit_permissions(path)
+    return 'Loading-screen permissions repaired. Start ARK and test it.'
+
+
 # Apply custom sky.
 def apply_custom_sky(content, image_path, flip, repeat, progress, gamma=1.0):
     """Patch every sky texture with the chosen image. Returns (ok, message)."""

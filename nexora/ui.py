@@ -194,6 +194,7 @@ from .game_assets import (
     restore_glitch,
     restore_inventory_background,
     restore_noscope_assets,
+    repair_loading_permissions,
     sky_deps_ok,
 )
 
@@ -28027,6 +28028,11 @@ QScrollBar::handle:vertical:hover { background: #666666; }
         self.loading_restore_btn.setMinimumHeight(36)
         self.loading_restore_btn.clicked.connect(lambda: self._loading_start(True))
         layout.addWidget(self.loading_restore_btn)
+        self.loading_repair_btn = AnimButton('Repair file permissions', 'outline')
+        self.loading_repair_btn.setMinimumHeight(32)
+        self.loading_repair_btn.setToolTip('Reset normal Windows permissions if ARK cannot read the loading video.')
+        self.loading_repair_btn.clicked.connect(self._loading_repair_permissions)
+        layout.addWidget(self.loading_repair_btn)
         self.loading_status = QLabel('')
         self.loading_status.setObjectName('sub'); self.loading_status.setWordWrap(True)
         layout.addWidget(self.loading_status)
@@ -28186,6 +28192,7 @@ QScrollBar::handle:vertical:hover { background: #666666; }
         self.loading_restore_btn.setEnabled(ready and (_loading_backup_path(movies) / 'manifest.json').is_file() and not busy)
         self.loading_browse_btn.setEnabled(not busy)
         self.loading_reset_btn.setEnabled(bool(self.loading_path.text()) and not busy)
+        self.loading_repair_btn.setEnabled(ready and not busy)
         self.loading_play_btn.setEnabled(selected and bool(self._loading_player) and not busy)
         self.loading_seek.setEnabled(selected and bool(self._loading_player) and not busy)
         self.loading_mute_btn.setEnabled(selected and bool(self._loading_audio) and not busy)
@@ -28196,6 +28203,29 @@ QScrollBar::handle:vertical:hover { background: #666666; }
             self.loading_status.setText('ARK was not found yet. Open the INI page and press Auto (or Browse) after installing it.')
         elif not busy and self.loading_status.text().startswith('ARK was not found'):
             self.loading_status.clear()
+
+    # Reset normal Windows permissions on the current loading video.
+    def _loading_repair_permissions(self):
+        if self._loading_busy:
+            return
+        content = self._sky_content()
+        if content is None or not (content / 'Movies').is_dir():
+            self._loading_refresh()
+            return
+        if ark_running_processes() or any_window_matches(self.titles):
+            QMessageBox.warning(self, 'Close ARK first', 'Close ARK before repairing loading-screen permissions.')
+            return
+        self._loading_busy = True
+        self._loading_refresh()
+        self._action_feedback(self.loading_status, 'Resetting normal permissions on the ARK loading screen...')
+
+        def work():
+            try:
+                self.media_finished.emit('loading', True, repair_loading_permissions(content))
+            except Exception as exc:
+                self.media_finished.emit('loading', False, str(exc))
+        self._loading_thread = threading.Thread(target=work, daemon=True)
+        self._loading_thread.start()
 
     # Start the custom loading screen state.
     def _loading_start(self, restore):
