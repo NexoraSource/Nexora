@@ -72,18 +72,9 @@ Pick one of the two options below. You need **Windows 10/11 64-bit** and
 
 1. On GitHub, click **Code → Download ZIP**.
 2. Extract it somewhere outside `Program Files` (for example `D:\Nexora`).
-3. Check `Nexora.assets`:
-
-   - About **480 MB** → you have everything, skip to step 4.
-   - About **130 bytes** → GitHub gave you a Git LFS pointer. Download the real
-     file from:
-
-     ```
-     https://media.githubusercontent.com/media/NexoraSource/Nexora/main/Nexora.assets
-     ```
-
-     and replace the small `Nexora.assets` in the extracted folder.
-
+3. Confirm `Nexora.assets` is about **480 MB**. The ZIP itself is roughly 570 MB.
+   If it is only ~130 bytes, see
+   [Troubleshooting](#troubleshooting) — you got a Git LFS pointer.
 4. Open a terminal in that folder and install the runtime packages:
 
    ```bat
@@ -336,11 +327,11 @@ What that means in practice:
 
 - **Cloned with git:** run `git lfs install` before `git clone`. Otherwise you
   get a 130-byte pointer and the app cannot read the bundle.
-- **Downloaded as ZIP:** GitHub can include LFS objects in archives. This
-  repository has that option enabled, so the ZIP contains the real asset and is
-  around 570 MB. If your ZIP is only ~90 MB and `Nexora.assets` is ~130 bytes,
-  the LFS bandwidth for the month is used up — use the direct link in
-  [Getting started](#getting-started).
+- **Downloaded as ZIP:** GitHub includes LFS objects in archives when the repo
+  option is enabled, so the ZIP contains the real asset and is around 570 MB.
+  Each ZIP download uses about 480 MB of the account's 10 GiB/month LFS
+  bandwidth. If that runs out, the ZIP falls back to a 130-byte pointer — see
+  [Troubleshooting](#troubleshooting) for the direct download.
 
 The `assets\` and `Paints\` folders are normal-sized and live in git directly.
 
@@ -400,9 +391,15 @@ py -3.12 Nexora.pyw
 
 Also check the startup log in `%LOCALAPPDATA%\Nexora`.
 
-**`Nexora.assets` is only 130 bytes** — that is a Git LFS pointer. Re-download
-the real file using the direct link in
-[Getting started](#getting-started), or clone again after `git lfs install`.
+**`Nexora.assets` is only 130 bytes** — that is a Git LFS pointer, which means
+GitHub did not include the LFS object in the ZIP (setting off, or the monthly LFS
+bandwidth is used up). Grab the real file and overwrite it:
+
+```powershell
+curl.exe -L -o Nexora.assets "https://media.githubusercontent.com/media/NexoraSource/Nexora/main/Nexora.assets"
+```
+
+Or clone again after `git lfs install`.
 
 **Virtual controller unavailable** — install the ViGEmBus driver and reboot if
 Windows asks. It is not bundled; the build script can include it in the
