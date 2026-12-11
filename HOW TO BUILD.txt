@@ -1,0 +1,45 @@
+NEXORA v1.0 — BUILD GUIDE
+=========================
+
+Keep this whole source folder together. Do not run a build from a protected or
+read-only location.
+
+QUICK START
+-----------
+1. Double-click SETUP-NEXORA.cmd to install missing build requirements.
+2. Choose Build when setup finishes, or run BUILD-NEXORA-AND-SHA256.cmd later.
+3. The completed installer is written to the installer folder as
+   Nexora v1.0 Installer.exe.
+
+CHECK WITHOUT BUILDING
+----------------------
+    powershell -NoProfile -ExecutionPolicy Bypass -File ".\Build-Nexora-Setup.ps1" -CheckOnly
+
+BUILD
+-----
+    powershell -NoProfile -ExecutionPolicy Bypass -File ".\Build-Nexora-Setup.ps1"
+
+The first build can take several minutes. It creates:
+
+    installer\Nexora v1.0 Installer.exe
+    installer\Nexora v1.0 Installer.exe.sha256
+    build\Nexora.dist\
+
+RUN THE SOURCE
+--------------
+    .\.venv\Scripts\python.exe ".\Nexora.pyw"
+
+FILES REQUIRED FOR BUILDING
+---------------------------
+    Nexora.pyw
+    nexora\
+    Nexora.assets
+    Nexora.ico
+    Nexora Logo.png
+    Nexora-Terms.txt
+    Build-Nexora-Setup.ps1
+    Setup-Nexora.ps1
+    Nexora-Setup.iss
+    requirements-build.txt
+
+The app stores its per-user settings under the Nexora folders in AppData.

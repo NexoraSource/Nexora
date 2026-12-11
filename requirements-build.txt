@@ -1,0 +1,11 @@
+# Versions recorded from the current Windows development environment.
+# Use 64-bit Python 3.12 for the simplest build setup.
+PyQt6==6.11.0
+keyboard==0.13.5
+vgamepad==0.1.0
+numpy==2.5.4
+Pillow==13.0.0
+pytesseract==0.3.13
+Nuitka==4.3.1
+ordered-set==4.1.0
+zstandard==0.25.0

@@ -1,0 +1,139 @@
+{
+  "format_version": 1,
+  "presets": [
+    "Black Semi Hard.ini",
+    "Black Spyglass.ini",
+    "Clear Water Snow North.ini",
+    "Content Creator.ini",
+    "Default.ini",
+    "Hard Black.ini",
+    "Hard Stalker.ini",
+    "Hard.ini",
+    "Semi Soft.ini",
+    "Soft.ini",
+    "Stalker.ini",
+    "Super Hard.ini"
+  ],
+  "files": [
+    {
+      "name": "Black Semi Hard.ini",
+      "archive_path": "assets/ini-presets/Black Semi Hard.ini",
+      "bundled_sha256": "af8a19c4f0ca5ec2f3e16e801e5c3e70b4a3f58844ffec633d8a4fbd7797f302"
+    },
+    {
+      "name": "black-semi-hard.png",
+      "archive_path": "assets/ini-previews/black-semi-hard.png",
+      "bundled_sha256": "4e61f185594119c5aa7712d5de26a97180fab4c2b5086eea2a2b07bae57d2d6b"
+    },
+    {
+      "name": "Black Spyglass.ini",
+      "archive_path": "assets/ini-presets/Black Spyglass.ini",
+      "bundled_sha256": "d10b72911a097777deb1ddd3bb92c2b12b47fa94a6d4d7400fcfecf5252866d0"
+    },
+    {
+      "name": "black-spyglass.png",
+      "archive_path": "assets/ini-previews/black-spyglass.png",
+      "bundled_sha256": "8fe0a2f57bf2913ef02b26e7d0c03e8146b6202b1d8ca85db6c0c2f34da60074"
+    },
+    {
+      "name": "Clear Water Snow North.ini",
+      "archive_path": "assets/ini-presets/Clear Water Snow North.ini",
+      "bundled_sha256": "c104be43a7c7ab85a6fef3cbd489db859b15d709b973c2d9dbb5aa26b1c95048"
+    },
+    {
+      "name": "clear-water-snow-north.png",
+      "archive_path": "assets/ini-previews/clear-water-snow-north.png",
+      "bundled_sha256": "cfcfaa4314993d0be2ca0ba09ea9fb2a13d281172a7200958cfbbb94d7d793e2"
+    },
+    {
+      "name": "Content Creator.ini",
+      "archive_path": "assets/ini-presets/Content Creator.ini",
+      "bundled_sha256": "836777b7c122de2a94ccd96eeee1dcafc6513eeb069bb99da4816dcd3da99166"
+    },
+    {
+      "name": "content-creator.png",
+      "archive_path": "assets/ini-previews/content-creator.png",
+      "bundled_sha256": "f88f593051aef6a345322e1830acfa7c16ee63ab2257e1549dc99c643e8794f5"
+    },
+    {
+      "name": "Default.ini",
+      "archive_path": "assets/ini-presets/Default.ini",
+      "bundled_sha256": "9b7d0cb783eb884267ce5f7126e854be777442b8eda831d2becb3ba8c3dbe39a"
+    },
+    {
+      "name": "default.png",
+      "archive_path": "assets/ini-previews/default.png",
+      "bundled_sha256": "e9deec46b7fe1ded7da9476204d471804e129ba67782bf014ec0b86e54f4738b"
+    },
+    {
+      "name": "Hard Black.ini",
+      "archive_path": "assets/ini-presets/Hard Black.ini",
+      "bundled_sha256": "09ef740cd3304f6d1edd845c9ee0d46aa534cc775d6fff939782cf27c63a918c"
+    },
+    {
+      "name": "hard-black.png",
+      "archive_path": "assets/ini-previews/hard-black.png",
+      "bundled_sha256": "c59f3f5b5968ed79ef221e1e858b34ecb7487d999f4a630e8f37090bda6fd354"
+    },
+    {
+      "name": "Hard Stalker.ini",
+      "archive_path": "assets/ini-presets/Hard Stalker.ini",
+      "bundled_sha256": "f2cecaca2fcb05c6569931d1128eddad687a6f5ad77a905a19b54fbb4ddd114c"
+    },
+    {
+      "name": "hard-stalker.png",
+      "archive_path": "assets/ini-previews/hard-stalker.png",
+      "bundled_sha256": "550e051463521120e522788751d7121e778ed230c28a28f7a102786d62719dfd"
+    },
+    {
+      "name": "Hard.ini",
+      "archive_path": "assets/ini-presets/Hard.ini",
+      "bundled_sha256": "769e68b7e2a2d9909eb0745389837d2dabdf21266185b0923785e5ee77dae50c"
+    },
+    {
+      "name": "hard.png",
+      "archive_path": "assets/ini-previews/hard.png",
+      "bundled_sha256": "93d42c0d309d613ae8d12858b8f2494e8b75eb4a2a1c212d5fe2450bb6069aa5"
+    },
+    {
+      "name": "Semi Soft.ini",
+      "archive_path": "assets/ini-presets/Semi Soft.ini",
+      "bundled_sha256": "572d517d4cc09b8348e3b389a2526e77c0dd360b7121b91a4a2c3519a7ff837e"
+    },
+    {
+      "name": "semi-soft.png",
+      "archive_path": "assets/ini-previews/semi-soft.png",
+      "bundled_sha256": "f4fad97d15c2c03dc93e6f80de6848a81bb8c932af31566a4edc70a2cf8cf422"
+    },
+    {
+      "name": "Soft.ini",
+      "archive_path": "assets/ini-presets/Soft.ini",
+      "bundled_sha256": "d5c03489a73c637a74344fc19b961dac113f79da908a381ea3990f8d6e41a4d2"
+    },
+    {
+      "name": "soft.png",
+      "archive_path": "assets/ini-previews/soft.png",
+      "bundled_sha256": "2004cdfbd0c7e32d147914ce3c5b3b9010a9c402a86f4b8c2fb46a5d825e6d21"
+    },
+    {
+      "name": "Stalker.ini",
+      "archive_path": "assets/ini-presets/Stalker.ini",
+      "bundled_sha256": "dddd0d452f8fea193493ebac54abed4d18cc1216c622c7638f2041b37b8994da"
+    },
+    {
+      "name": "stalker.png",
+      "archive_path": "assets/ini-previews/stalker.png",
+      "bundled_sha256": "c0f4557daaf6945082b028e276b5c2592dcd8b2b996a14119f6b8b128c1b1565"
+    },
+    {
+      "name": "Super Hard.ini",
+      "archive_path": "assets/ini-presets/Super Hard.ini",
+      "bundled_sha256": "17880da7522b26b3123ca4aa7f2aae94f04b6f5f1cbc0e4cd4ec32237bc24ee3"
+    },
+    {
+      "name": "super-hard.png",
+      "archive_path": "assets/ini-previews/super-hard.png",
+      "bundled_sha256": "0b1c69caff0f58e19d166b31adacd9a00b433c8c08493190b1912a53f555217a"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Nexora — Terms of Service
+
+Nexora is intended for ARK: Survival Evolved local single-player use only.
+Use on official or unofficial multiplayer servers is prohibited.
+
+Some features can change game files or settings. Close ARK when instructed,
+keep your own backups, and verify game files if something does not restore as
+expected. Compatibility and restoration are not guaranteed.
+
+You are responsible for using Nexora in line with game, platform and local
+rules. Nexora is an independent community project and is not affiliated with
+Studio Wildcard or Valve.
