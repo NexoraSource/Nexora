@@ -340,8 +340,9 @@ What that means in practice:
 - **Downloaded as ZIP:** GitHub includes LFS objects in archives when the repo
   option is enabled, so the ZIP contains the real asset and is around 570 MB.
   Each ZIP download uses about 480 MB of the account's 10 GiB/month LFS
-  bandwidth. If that runs out, the ZIP falls back to a 130-byte pointer — see
-  [Troubleshooting](#troubleshooting) for the direct download.
+  bandwidth. When that runs out the ZIP falls back to a 130-byte pointer, and
+  LFS downloads stay disabled for the rest of the calendar month (until the 1st)
+  - see [Troubleshooting](#troubleshooting).
 
 The `assets\` and `Paints\` folders are normal-sized and live in git directly.
 
@@ -401,15 +402,17 @@ py -3.12 Nexora.pyw
 
 Also check the startup log in `%LOCALAPPDATA%\Nexora`.
 
-**`Nexora.assets` is only 130 bytes** — that is a Git LFS pointer, which means
-GitHub did not include the LFS object in the ZIP (setting off, or the monthly LFS
-bandwidth is used up). Grab the real file and overwrite it:
+**`Nexora.assets` is only 130 bytes** - that is a Git LFS pointer. First try the
+direct link:
 
 ```powershell
 curl.exe -L -o Nexora.assets "https://media.githubusercontent.com/media/NexoraSource/Nexora/main/Nexora.assets"
 ```
 
-Or clone again after `git lfs install`.
+If that also returns a tiny file or an error, the account's 10 GiB/month LFS
+bandwidth is used up. LFS downloads, including this one, are disabled until the
+1st of the next month. After that, clone again with `git lfs install` or
+re-download the ZIP.
 
 **Virtual controller unavailable** — install the ViGEmBus driver and reboot if
 Windows asks. It is not bundled; the build script can include it in the
