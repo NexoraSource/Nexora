@@ -69,6 +69,7 @@ controller.
 - [Privacy](#privacy)
 - [Troubleshooting](#troubleshooting)
 - [Legal and responsibility](#legal-and-responsibility)
+- [License](#license)
 
 ---
 
@@ -188,6 +189,7 @@ Nexora.ico                  Application / installer icon.
 Nexora Logo.png             Logo used by the UI and installer.
 Nexora-Terms.txt            Terms shown on first launch and by the installer.
 README.md                   This file.
+LICENSE                     MIT license for the source code.
 requirements.txt            Runtime packages (run from source).
 requirements-build.txt      Extra packages for building the installer.
 SETUP-NEXORA.cmd            Prerequisite checker/installer (double-click).
@@ -386,5 +388,12 @@ trigger heuristics. Build locally and inspect the output before distributing.
   Evolved. They are included so the restore features work. If you redistribute
   this repository or its asset bundle, check that you have permission to do so.
 
-No open-source license is bundled with this source. Add the license you want to
-use before publishing or accepting contributions.
+## License
+
+The Nexora source code is released under the **MIT License** (see `LICENSE`).
+That covers the code only — it does not grant any rights to ARK: Survival
+Evolved, its game files, or the bundled preview images and restore data derived
+from the game. ViGEmBus and FFmpeg keep their own licenses.
+
+If you fork this project, feel free to swap in a different license for your own
+changes.
