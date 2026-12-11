@@ -101,6 +101,10 @@ zstandard).
 from source, install ViGEmBus manually if you use the virtual-controller
 features.
 
+The screen-reading features (auto-heal, timer detection, Auto Steak) also need
+**Tesseract OCR**. Nexora offers to install it with `winget` the first time you
+use one of those tools; everything else works without it.
+
 ---
 
 ## Run from source
